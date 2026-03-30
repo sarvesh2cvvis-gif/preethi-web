@@ -1,0 +1,265 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PREETHI WEB</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin:0;
+color:white;
+background:linear-gradient(45deg,#ff512f,#dd2476,#24c6dc,#514a9d);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+h1{
+font-size:60px;
+margin-top:40px;
+}
+
+#datetime{
+font-size:20px;
+margin-bottom:20px;
+}
+
+input{
+width:350px;
+padding:14px;
+font-size:18px;
+border-radius:30px;
+border:none;
+text-align:center;
+}
+
+button{
+padding:10px 18px;
+margin:6px;
+font-size:16px;
+border:none;
+border-radius:20px;
+background:white;
+color:black;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ddd;
+}
+
+.section{
+margin-top:30px;
+}
+
+#chatbox{
+width:420px;
+height:200px;
+background:white;
+color:black;
+margin:auto;
+overflow:auto;
+border-radius:10px;
+padding:10px;
+text-align:left;
+}
+
+#aiAnswer{
+background:white;
+color:black;
+width:70%;
+margin:auto;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.apps button{
+background:black;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>PREETHI WEB</h1>
+
+<div id="datetime"></div>
+
+<input id="searchBox" placeholder="Search the web">
+
+<br><br>
+
+<button onclick="search()">Search</button>
+<button onclick="images()">Images</button>
+<button onclick="voiceSearch()">🎤 Voice</button>
+<button onclick="getWeather()">Weather</button>
+
+<div class="section">
+
+<h2>AI Answer</h2>
+<div id="aiAnswer">Ask something...</div>
+
+</div>
+
+<div class="section">
+
+<h2>Quick Apps</h2>
+
+<div class="apps">
+<button onclick="youtube()">YouTube</button>
+<button onclick="maps()">Maps</button>
+<button onclick="news()">News</button>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Chatbot</h2>
+
+<div id="chatbox"></div>
+
+<input id="userInput" placeholder="Type message">
+<button onclick="talk()">Send</button>
+
+</div>
+
+<p id="weatherBox"></p>
+
+<script>
+
+function search(){
+
+let q=document.getElementById("searchBox").value;
+
+window.open("https://www.google.com/search?q="+q);
+
+document.getElementById("aiAnswer").innerHTML=
+"Searching the web for: "+q;
+
+}
+
+function images(){
+
+let q=document.getElementById("searchBox").value;
+
+window.open("https://www.google.com/search?tbm=isch&q="+q);
+
+}
+
+function youtube(){
+window.open("https://youtube.com");
+}
+
+function maps(){
+window.open("https://maps.google.com");
+}
+
+function news(){
+window.open("https://news.google.com");
+}
+
+function talk(){
+
+let input=document.getElementById("userInput").value;
+let chat=document.getElementById("chatbox");
+
+chat.innerHTML+="<p><b>You:</b> "+input+"</p>";
+
+let reply="";
+
+if(input.includes("hi") || input.includes("hello"))
+reply="Hello! Welcome to PREETHI WEB.";
+
+else if(input.includes("time"))
+reply="Current time is "+new Date().toLocaleTimeString();
+
+else if(input.includes("date"))
+reply="Today is "+new Date().toDateString();
+
+else if(input.includes("youtube")){
+youtube();
+reply="Opening YouTube.";
+}
+
+else if(input.includes("maps")){
+maps();
+reply="Opening Maps.";
+}
+
+else if(input.includes("news")){
+news();
+reply="Opening News.";
+}
+
+else
+reply="That is interesting! Tell me more.";
+
+chat.innerHTML+="<p><b>Bot:</b> "+reply+"</p>";
+
+}
+
+function voiceSearch(){
+
+const recognition =
+new(window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.onresult=function(event){
+
+let speech=event.results[0][0].transcript;
+
+document.getElementById("searchBox").value=speech;
+
+search();
+
+}
+
+recognition.start();
+
+}
+
+async function getWeather(){
+
+let url="https://api.open-meteo.com/v1/forecast?latitude=13.08&longitude=80.27&current_weather=true";
+
+let response=await fetch(url);
+
+let data=await response.json();
+
+document.getElementById("weatherBox").innerHTML=
+"Temperature: "+data.current_weather.temperature+" °C";
+
+}
+
+function updateDateTime(){
+
+let now=new Date();
+
+let date=now.toDateString();
+
+let time=now.toLocaleTimeString();
+
+document.getElementById("datetime").innerHTML=
+date + " | " + time;
+
+}
+
+setInterval(updateDateTime,1000);
+
+</script>
+
+</body>
+</html>
+```
